@@ -73,6 +73,7 @@ section{position:relative;padding-block:clamp(5rem,10vw,8.5rem)}
 
 /* Reveal system: everything is visible at rest; JS only pre-hides what is below the fold. */
 [data-reveal]{transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+html,body{overflow-x:clip}   /* bloco que entra pela direita (.pre) não pode alargar a página no celular */
 .js [data-reveal].pre{opacity:0;transform:translateY(26px)}
 .js [data-reveal="left"].pre{transform:translateX(-34px)}
 .js [data-reveal="right"].pre{transform:translateX(34px)}
