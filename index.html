@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
 <style>
 /* Layout: a single long scroll that alternates deep navy and warm cream, with the star of Sirius as the one recurring motif. Single committed look (brand is dark-first). */
 :root{
@@ -278,6 +278,25 @@ html,body{overflow-x:clip}   /* bloco que entra pela direita (.pre) não pode al
 .inst > div:hover .chip{border-color:var(--gold-dim)}
 .disc{font-size:.8rem;color:var(--fg-faint);margin-top:1.8rem;max-width:70ch}
 
+/* Sirius Capital <-> Sirius (sistema): a estrela viaja de uma marca para a outra */
+.sxa{margin:0 0 4rem;background:#0F1218;border-radius:18px;padding:2.2rem 1.5rem 1.6rem;color:#F3EDE0;box-shadow:0 40px 80px -40px rgba(12,26,42,.55)}
+.sxa .st{position:relative;height:clamp(190px,28vw,280px)}
+.sxa .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sxa .A{gap:clamp(14px,2.4vw,26px)}
+.sxa .sym{width:clamp(74px,11vw,124px);height:clamp(74px,11vw,124px);overflow:visible}
+.sxa .fr{fill:none;stroke:rgba(212,170,69,.36);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.01}
+.sxa .so,.sxa .ba{fill:#D4AA45;transform-box:fill-box;transform-origin:center}
+.sxa .ta{display:flex;flex-direction:column;gap:.7em}
+.sxa .w{font-family:Manrope,var(--body),sans-serif;font-weight:500;font-size:clamp(26px,4.2vw,44px);letter-spacing:.32em;line-height:1}
+.sxa .p{font-family:Manrope,var(--body),sans-serif;font-weight:500;font-size:clamp(12px,1.4vw,15px);letter-spacing:.05em;color:rgba(243,237,224,.6)}
+.sxa .B{flex-direction:column}
+.sxa .wm{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1}
+.sxa .sr{font-family:var(--display);font-weight:600;font-size:clamp(66px,11vw,118px);letter-spacing:.01em;white-space:nowrap}
+.sxa .cp{font-family:var(--display);font-weight:600;font-size:clamp(16px,2.6vw,28px);letter-spacing:.22em;color:rgba(243,237,224,.6);margin-right:-.22em}
+.sxa .ib{display:inline-block}
+.sxa .star{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;fill:#D4AA45;overflow:visible;will-change:transform}
+.sxa figcaption{text-align:center;font-family:var(--display);font-size:clamp(1.1rem,2vw,1.45rem);margin-top:.6rem}
+.sxa figcaption small{display:block;font-family:var(--body);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,237,224,.45);margin-top:.5rem}
 /* Plataforma */
 .plat .grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 @media (max-width:960px){.plat .grid{grid-template-columns:1fr}}
@@ -896,18 +915,26 @@ html.cur-on input,html.cur-on textarea{cursor:text}
 
 <section class="plat" data-tone="light" id="plataforma">
   <div class="wrap">
+    <figure class="sxa" id="sxa" data-reveal aria-label="A marca Sirius Capital se transforma na marca do sistema Sirius">
+      <div class="st">
+        <div class="lk A"><svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><path class="fr" pathLength="1" d="M50 19Q50 8 39 8H26Q8 8 8 26V74Q8 92 26 92H74Q92 92 92 74V33"/><path class="so" d="M48.85 28.55 47.00 28.70 44.95 29.05 43.60 29.40 41.65 30.10 40.30 30.75 38.80 31.70 37.00 33.30 37.00 33.40 36.10 34.40 35.40 35.50 34.80 36.80 34.35 38.30 34.10 39.85 34.05 42.20 34.15 43.25 34.45 44.70 34.80 45.70 35.30 46.70 36.55 48.45 37.85 49.65 39.85 50.95 41.15 51.55 43.45 52.40 56.25 56.15 57.95 56.90 58.95 57.55 59.70 58.25 60.25 59.00 60.65 59.80 60.90 60.75 60.90 62.70 60.70 63.60 60.30 64.55 59.65 65.50 58.45 66.65 57.30 67.40 55.85 68.05 54.10 68.55 52.45 68.80 50.20 68.85 49.05 68.75 47.05 68.35 45.50 67.80 43.80 66.90 42.50 65.95 41.35 64.80 40.40 63.50 39.70 62.15 39.05 60.20 32.65 61.15 32.35 61.20 32.30 61.30 33.00 64.00 33.45 65.15 34.45 67.05 35.20 68.15 35.40 68.30 35.80 68.90 36.20 69.25 36.20 69.35 37.55 70.65 39.15 71.85 40.45 72.55 40.50 72.65 41.85 73.30 43.75 74.00 45.45 74.45 47.15 74.75 49.40 74.95 51.75 74.95 53.15 74.85 55.25 74.55 56.80 74.20 58.15 73.80 59.80 73.15 61.35 72.35 62.65 71.50 63.55 70.70 63.65 70.70 64.95 69.35 65.80 68.20 66.70 66.55 67.20 65.20 67.50 63.90 67.70 62.20 67.70 60.40 67.55 59.00 67.25 57.65 66.80 56.45 66.40 55.70 65.05 53.85 63.40 52.40 61.70 51.35 59.60 50.40 56.95 49.50 48.95 47.30 45.70 46.30 44.45 45.80 42.90 44.90 41.65 43.70 41.25 43.00 41.00 42.25 40.90 41.60 40.90 40.55 41.10 39.50 41.35 38.85 42.05 37.75 43.00 36.80 44.10 36.05 45.10 35.55 46.40 35.10 48.10 34.75 49.15 34.65 51.35 34.70 53.20 35.05 54.50 35.50 55.90 36.20 57.35 37.25 58.30 38.20 59.35 39.65 60.00 41.05 60.45 42.75 66.90 41.70 67.40 41.60 67.40 41.50 66.65 38.95 66.15 37.75 65.20 36.00 63.95 34.30 63.55 33.95 63.55 33.85 62.60 32.90 62.50 32.90 62.20 32.55 62.10 32.55 61.90 32.30 61.10 31.70 59.75 30.85 58.25 30.10 55.65 29.20 52.60 28.65 51.30 28.55Z"/><rect class="ba" x="48.4" y="17" width="3.2" height="70" rx="1.6"/></svg><div class="ta"><div class="w">SIRIUS</div><div class="p">por Sirius Capital</div></div></div>
+        <div class="lk B"><div class="wm"><div class="sr">Sir<span class="ib">ı</span>us</div><div class="cp">Capital.</div></div></div>
+        <svg class="star" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10Q1.1 -1.1 10 0Q1.1 1.1 0 10Q-1.1 1.1 -10 0Q-1.1 -1.1 0 -10Z"/></svg>
+      </div>
+      <figcaption>Sirius, o sistema da Sirius Capital.<small>A mesma estrela, do consultório ao seu bolso</small></figcaption>
+    </figure>
     <div class="grid">
       <div data-reveal>
         <p class="eyebrow">06 — A plataforma</p>
         <h2>Seu plano não para quando a reunião acaba.</h2>
         <p class="lede muted" style="margin:1.4rem 0 1.2rem">Entre um encontro e outro, o trabalho continua num sistema que a Sirius construiu para acompanhar cada cliente de perto.</p>
         <div class="feat">
-          <div><h3>O app</h3><p>Conecte o seu banco pelo Open Finance, ou importe o extrato e a fatura do cartão, e o mês se organiza sozinho. Patrimônio, proteção, objetivos e, para quem é PJ, a empresa, lado a lado.</p></div>
+          <div><h3>O Sirius, nosso sistema</h3><p>Conecte o seu banco pelo Open Finance, ou importe o extrato e a fatura do cartão, e o mês se organiza sozinho. Patrimônio, proteção, objetivos e, para quem é PJ, a empresa, lado a lado.</p></div>
           <div><h3>O portal do cliente</h3><p>Você acompanha o próprio plano sem depender de e-mail ou de uma ligação: painel, relatório mensal e o que ficou combinado, sempre à mão.</p></div>
           <div><h3>O sistema do consultor</h3><p>Carteira, diagnóstico e os quatro estudos da metodologia: Alpha Centauri, Polaris, Orion e Sirius. É o que o seu consultor Sirius usa para conduzir o caso.</p></div>
         </div>
         <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:2rem;align-items:center">
-          <a class="btn btn-gold" href="/para-voce">Conhecer o app</a>
+          <a class="btn btn-gold" href="/para-voce">Conhecer o Sirius</a>
         </div>
       </div>
       <div data-reveal="scale" style="--d:.15s">
@@ -1284,6 +1311,41 @@ html.cur-on input,html.cur-on textarea{cursor:text}
     document.addEventListener('pointerover',e=>{ ring.classList.toggle('hov',!!e.target.closest('a,button,.dim,.node,.acc-item,select,label')); });
     (function loop(){ rx+=(mx-rx)*.18; ry+=(my-ry)*.18; dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`; ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
   }
+})();
+</script>
+<script>
+/* Sirius Capital <-> Sirius: comeca na marca da consultoria, vira o sistema e volta; so roda visivel */
+(function(){
+  var fig=document.getElementById('sxa'); if(!fig||!fig.animate) return;
+  var q=function(s){return fig.querySelector(s);}, st=q('.st');
+  var ease='cubic-bezier(.65,0,.35,1)', out='cubic-bezier(.22,1,.36,1)', TOTAL=2100, anims=[], lado='B', t=null, vis=false;
+  function alvo(k){ var b=st.getBoundingClientRect();
+    if(k==='A'){var r=q('.sym').getBoundingClientRect(),u=r.width/100;return {x:r.left-b.left+88*u,y:r.top-b.top+15*u,s:18*u};}
+    var r=q('.ib').getBoundingClientRect(),F=parseFloat(getComputedStyle(q('.sr')).fontSize);
+    return {x:r.left-b.left+r.width/2,y:r.top-b.top+.05*F,s:.46*F}; }
+  function tf(p,g){return 'translate('+p.x+'px,'+p.y+'px) scale('+(p.s/20)+') rotate('+g+'deg)';}
+  function trilhas(){ var a=alvo('A'),b=alvo('B'),m={x:(a.x+b.x)/2+30,y:Math.min(a.y,b.y)-50,s:Math.max(a.s,b.s)*1.25};
+    return [
+     [q('.fr'),[{strokeDashoffset:0,opacity:1},{strokeDashoffset:1,opacity:1,offset:.85},{strokeDashoffset:1,opacity:0}],0,800,ease],
+     [q('.ba'),[{transform:'scaleY(1)',opacity:1},{transform:'scaleY(0)',opacity:0}],380,520,ease],
+     [q('.so'),[{transform:'scale(1)',opacity:1},{transform:'scale(.7)',opacity:0}],450,520,ease],
+     [q('.w'),[{opacity:1,letterSpacing:'.32em',transform:'translateX(0)'},{opacity:0,letterSpacing:'.05em',transform:'translateX(-30px)'}],300,600,ease],
+     [q('.p'),[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(10px)'}],200,500,ease],
+     [q('.star'),[{transform:tf(a,0)},{transform:tf(m,45),offset:.5},{transform:tf(b,90)}],520,1250,ease],
+     [q('.sr'),[{opacity:0,letterSpacing:'.12em',transform:'translateY(14px)',filter:'blur(6px)'},{opacity:1,letterSpacing:'.01em',transform:'translateY(0)',filter:'blur(0)'}],980,900,out],
+     [q('.cp'),[{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'translateX(0)'}],1450,650,out]]; }
+  function inv(kf){return kf.slice().reverse().map(function(f){var g={};for(var k in f)g[k]=f[k];if('offset' in g)g.offset=1-g.offset;return g;});}
+  function tocar(p){ anims.forEach(function(x){x.cancel();}); anims=[]; var f=p==='B';
+    trilhas().forEach(function(z){ anims.push(z[0].animate(f?z[1]:inv(z[1]),{delay:f?z[2]:TOTAL-(z[2]+z[3]),duration:z[3],easing:z[4],fill:'both'})); }); lado=p; }
+  function parado(p){ anims.forEach(function(x){x.cancel();}); anims=[];
+    trilhas().forEach(function(z){ anims.push(z[0].animate([p==='B'?z[1][z[1].length-1]:z[1][0]],{duration:1,fill:'forwards'})); }); lado=p; }
+  function ciclo(){ clearTimeout(t); if(!vis) return; t=setTimeout(function(){ tocar(lado==='A'?'B':'A'); ciclo(); }, (lado==='B'?1600:2600)+TOTAL); }
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+    parado('B'); if(reduz) return;
+    new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis) ciclo(); else clearTimeout(t); },{threshold:.35}).observe(fig);
+    addEventListener('resize',function(){ parado(lado); });
+  });
 })();
 </script>
 </body>
